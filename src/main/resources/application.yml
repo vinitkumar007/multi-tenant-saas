@@ -35,8 +35,20 @@ spring:
     open-in-view: false
 
   flyway:
-    enabled: false            # Manual trigger karenge per-tenant
+    enabled: false    
+    
+            # Manual trigger karenge per-tenant
 
+spring:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration/master
+    baseline-on-migrate: true
+    table: flyway_schema_history_master
+    url: jdbc:postgresql://localhost:5432/saas_master
+    user: postgres
+    password: postgres
+    schemas: public
   data:
     redis:
       host: localhost
